@@ -1,25 +1,22 @@
-"""make.fun entry: Pitch a Game in One Line (remake).
-
-Writes one line (at most 140 characters) pitching an original game idea
-to entry.txt in the output directory. Deterministic: every run writes
-the same bytes.
-"""
+# Entry program for the make.fun contest "Pitch a Game in One Line".
+# The judge reads a single short line, so this script only has to drop
+# that line into entry.txt inside whatever output folder the runner
+# hands us. Same input every time, same bytes out.
 
 import os
+from pathlib import Path
 
-PITCH = (
-    "MIRROR HEIST: rob a bank guarded by yourself — every guard is "
-    "your last run, patrolling the route you just took."
+LINE = (
+    "MIRROR HEIST: rob a bank guarded by yourself — every guard "
+    "replays your last run, patrolling the route you took."
 )
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(PITCH + "\n")
+def emit() -> None:
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
